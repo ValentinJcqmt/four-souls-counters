@@ -1,0 +1,17 @@
+@import '../abstracts/variables.scss';
+@import '../abstracts/mixins.scss';
+
+.appLayout{
+	min-height: calc(100vh - #{$header_height_mobile});
+	background-color: #000000;
+	flex-direction: column;
+	display:flex;
+	@include laptop{
+		min-height: calc(100vh - #{$header_height});
+	}
+	&__content{
+		justify-content: center;
+		display: flex;
+		flex-grow: 1;
+	}
+}

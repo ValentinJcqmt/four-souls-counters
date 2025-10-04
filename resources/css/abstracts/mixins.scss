@@ -1,0 +1,75 @@
+@import '../abstracts/variables.scss';
+
+@mixin wrapper($width: $container_main, $padding: $container_padding){
+	margin-inline: auto;
+	max-width: $width;
+	width: 100%;
+	@if $padding != 0 {
+		padding-inline: $padding;
+	}
+}
+
+@mixin desktop {
+	@media (min-width: $min-lg) {
+		@content;
+	}
+}
+
+@mixin laptop {
+	@media (min-width: $min-md) {
+		@content;
+	}
+}
+
+@mixin tablet {
+	@media (min-width: $min-sm) {
+		@content;
+	}
+}
+
+@mixin thinScrollbar($bar_color: $color_light){
+	scrollbar-color: $bar_color transparent;
+	scrollbar-width: thin;
+	overflow-y: auto;
+	&::-webkit-scrollbar-track {
+		margin-bottom: 10px;
+		margin-top: 10px;
+	}
+	&::-webkit-scrollbar {
+		height: 8px;
+		width: 14px;
+	}
+	&::-webkit-scrollbar-thumb {
+		border: solid 5px transparent;
+		background-color: $bar_color;
+		background-clip: padding-box;
+		border-radius: 999999px;
+	}
+}
+
+@mixin hoverUnderline($botPos: 0px, $revert: false){
+	background-position: right bottom $botPos;
+	background-repeat: repeat-x;
+	background-size: 201% 1px;
+	text-decoration: none;
+	display: inline;
+	cursor: pointer;
+	transition: .2s;
+	&:hover, &:focus-visible{
+		text-decoration: none;
+	}
+	@if($revert){
+		background-image: linear-gradient(to right, transparent 49.8%, $color_primary 49.8%);
+		background-position: left bottom $botPos;
+		&:hover, &:focus-visible{
+			background-position: right bottom $botPos;
+		}
+	}
+	@else {
+		background-image: linear-gradient(to right,$color_primary 49.8%,transparent 49.8%);
+		background-position: right bottom $botPos;
+		&:hover, &:focus-visible{
+			background-position: left bottom $botPos;
+		}
+	}
+}

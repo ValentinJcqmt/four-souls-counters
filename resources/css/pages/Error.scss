@@ -1,0 +1,21 @@
+@import '../abstracts/variables.scss';
+@import '../abstracts/mixins';
+
+.errorPage{
+	@include wrapper($container_main);
+	flex-direction: column;
+	align-items: center;
+	padding-block: 50px;
+	display: flex;
+	gap: 20px;
+	&__message{
+		max-width: 100%;
+		pre{
+			background-color: $color_error_100;
+			color: $color_error_500;
+			border-radius: 10px;
+			overflow: auto;
+			padding: 10px;
+		}
+	}
+}

@@ -1,0 +1,88 @@
+
+@import '../abstracts/variables.scss';
+@import '../abstracts/mixins.scss';
+
+*,
+*:before,
+*:after {
+	box-sizing: border-box;
+}
+
+*::selection{
+	background-color: $color_primary;
+	color: $color_dark;
+}
+
+html{
+	@include thinScrollbar;
+	background-color: $color_dark;
+	scroll-behavior: smooth;
+}
+
+html, body{
+	font-family: $font_primary;
+	scroll-behavior: smooth;
+	color: $color_primary;
+}
+
+.sr-only{
+	clip-path: inset(50%);
+	clip: rect(0 0 0 0); 
+	white-space: nowrap; 
+	position: absolute;
+	overflow: hidden;
+	margin: -1px;
+	height: 1px;
+	padding: 0;
+	width: 1px;
+	border: 0;
+}
+
+.skip-links{
+	list-style: none;
+	overflow: hidden;
+	opacity: 0;
+	height: 0;
+	margin: 0;
+	&:focus{
+		height: auto;
+		opacity: 1;
+	}
+}
+
+//Selectors :focus-within should be separated
+//for compatibility with Edge and IE11
+.skip-links:focus-within{
+	height: auto;
+	opacity: 1;
+}
+
+ul{
+	li{
+		padding-left: 20px;
+		position: relative;
+		margin-block: 5px;
+		&:before{
+			content:"";
+			background-color: currentColor;
+			border-radius: 6px;
+			position: absolute;
+			height: 6px;
+			width: 6px;
+			left: 6px;
+			top: 7px;
+		}
+	}
+}
+
+img{
+	max-width: 100%;
+	height: auto;
+}
+
+picture{
+	display:inline-block;
+	img{
+		display: block;
+	}
+}

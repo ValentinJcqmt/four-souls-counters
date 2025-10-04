@@ -1,0 +1,120 @@
+@import '../abstracts/variables.scss';
+@import '../abstracts/mixins';
+
+.counter{
+  background-color: $color_secondary_500;
+  justify-content: center;
+  flex-direction: column;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  display: flex;
+  &.counter--custom{
+    align-items: flex-end;
+    padding: 1.27vw;
+    gap: .6vw;
+  }
+  &:not(.counter--custom){
+    padding: 2.54vw;
+    gap: 1.27vw;
+    .counter__value{
+      font-size: 3.81vw;
+    }
+    .counter__action{
+      font-size: 2.54vw;
+      height: 3.81vw;
+      width: 3.81vw;
+    }
+  }
+  &--pennies .counter__top{
+    gap: 1.27vw;
+  }
+  &__top{
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    gap: .6vw;
+    input[type="text"]{
+      background-color: transparent;
+      color: $color_primary;
+      padding: 0 20px 0 0;
+      font-weight: bold;
+      font-size: 1.4vw;
+      border: none;
+      width: 100%;
+      &::placeholder{
+        color: $color_primary;
+        opacity: .4;
+      }
+    }
+  }
+  &__symbol{
+    image-rendering: pixelated;
+    object-position: center;
+    object-fit: contain;
+    height: 9.5vh;
+    width: 3.81vw;
+  }
+  &__value{
+    font-weight: bold;
+    font-size: 1.91vw;
+  }
+  &__hearts{
+    align-items: center;
+    display: flex;
+    img{
+      image-rendering: pixelated;
+      width: 1.91vw;
+    }
+  }
+  &__delete{
+    border-bottom: solid 1px $color_primary;
+    border-left: solid 1px $color_primary;
+    border-bottom-left-radius: 4px;
+    background-color: transparent;
+    color: $color_primary;
+    border-right: none;
+    position: absolute;
+    border-top: none;
+    font-size: 1.2vw;
+    padding: 1.5% 4%;
+    transition: .2s;
+    cursor: pointer;
+    opacity: .3;
+    right: 0;
+    top: 0;
+    &:hover{
+      opacity: 1;
+    }
+  }
+  &__bottom{
+    justify-content: space-between;
+    align-items: center;
+    display: flex;
+    width: 100%;
+  }
+  &__action{
+    background-color: $color_secondary_500;
+    border: solid 1px $color_primary;
+    justify-content: center;
+    color: $color_primary;
+    align-items: center;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: .2s;
+    font-size: 1.91vw;
+    cursor: pointer;
+    display: flex;
+    height: 2.54vw;
+    width: 2.54vw;
+    &[disabled]{
+      pointer-events: none;
+      opacity: .3;
+    }
+    &:hover{
+      background-color: $color_secondary_300;
+    }
+  }
+}
